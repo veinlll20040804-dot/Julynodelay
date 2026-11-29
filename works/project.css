@@ -320,7 +320,7 @@ img {
 .work-switcher__nav {
   position: relative;
   z-index: 1;
-  background: var(--red);
+  background: transparent;
 }
 
 .work-switcher__tabs {
@@ -336,7 +336,7 @@ img {
   padding: 12px var(--gutter);
   border: 0;
   background: transparent;
-  color: rgba(12, 12, 12, 0.48);
+  color: rgba(255, 255, 255, 0.38);
   font-size: clamp(18px, 2vw, 30px);
   font-weight: 500;
   letter-spacing: -0.03em;
