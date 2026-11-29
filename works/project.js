@@ -50,17 +50,37 @@ const projects = {
     albums: [
       {
         number: "01",
-        title: "画册项目一",
-        description: "待添加：第一套画册的项目背景、设计思路与内容介绍。",
-        descriptionEn: "ALBUM 01 / PROJECT DESCRIPTION TO BE ADDED",
+        title: "器物静，光阴长 —— 班兰画册",
+        titleEn: "Mirror from the East · BANLAN Brand Brochure",
+        description:
+          "班兰画册是一场关于东方隐逸与现代极简的视觉漫游。我们摒弃繁复与喧嚣，采用大面积的留白、严谨的网格系统与低饱和度的大地色系，让家具回归器物之美。画册中，从“自然赋形”的材质肌理，到“收与藏”的空间布局，每一页都诉说着“松弛之境”的居住哲学。我们希望翻阅者在光影与材质的交织中，感知到班兰对于“表里如一的精工”的执着，以及那份不甘不挠的理想主义色彩。",
+        descriptionEn:
+          "The BANLAN brochure is a visual journey through Oriental seclusion and modern minimalism. Abandoning complexity and clamor, we utilize extensive negative space, rigorous grid systems, and low-saturation earth tones to let the furniture return to the beauty of objects. From the natural textures to the spatial layout of \"restraint and depth,\" every page narrates the living philosophy of a \"sanctuary of relaxation.\" We hope readers can perceive BANLAN's dedication to \"exquisite craftsmanship inside and out,\" and its unwavering idealism through the interplay of light, shadow, and materials.",
         year: "2026",
-        cover: "",
-        coverLabel: "第一套画册",
-        accent: "#e9e3d7",
+        cover: "../../assets/ceyin/banlan/00-cover.jpg",
+        coverPosition: "76% center",
+        coverLabel: "BANLAN / 2026",
+        accent: "#d9d0c0",
+        pages: [
+          { src: "../../assets/ceyin/banlan/00-cover.jpg", label: "封面" },
+          { src: "../../assets/ceyin/banlan/01-brand.jpg", label: "品牌形象" },
+          { src: "../../assets/ceyin/banlan/02-contents.jpg", label: "目录" },
+          { src: "../../assets/ceyin/banlan/03-origin.jpg", label: "品牌溯源" },
+          { src: "../../assets/ceyin/banlan/04-craftsmanship.jpg", label: "匠心工艺" },
+          { src: "../../assets/ceyin/banlan/05-space.jpg", label: "空间臻品" },
+          { src: "../../assets/ceyin/banlan/06-living.jpg", label: "家的松弛主场" },
+          { src: "../../assets/ceyin/banlan/07-collaboration.jpg", label: "联名力作" },
+        ],
+        previews: [
+          { src: "../../assets/ceyin/banlan/02-contents.jpg", pageIndex: 2, label: "目录" },
+          { src: "../../assets/ceyin/banlan/05-space.jpg", pageIndex: 5, label: "空间" },
+          { src: "../../assets/ceyin/banlan/04-craftsmanship.jpg", pageIndex: 4, label: "工艺" },
+        ],
       },
       {
         number: "02",
         title: "画册项目二",
+        titleEn: "ALBUM 02 / TITLE TO BE ADDED",
         description: "待添加：第二套画册的项目背景、设计思路与内容介绍。",
         descriptionEn: "ALBUM 02 / PROJECT DESCRIPTION TO BE ADDED",
         year: "2026",
@@ -71,6 +91,7 @@ const projects = {
       {
         number: "03",
         title: "画册项目三",
+        titleEn: "ALBUM 03 / TITLE TO BE ADDED",
         description: "待添加：第三套画册的项目背景、设计思路与内容介绍。",
         descriptionEn: "ALBUM 03 / PROJECT DESCRIPTION TO BE ADDED",
         year: "2026",
@@ -285,35 +306,83 @@ if (bookCarousel && project.albums?.length) {
   const thumbs = bookCarousel.querySelector("[data-book-thumbs]");
   const count = bookCarousel.querySelector("[data-book-count]");
   const bookTitle = bookCarousel.querySelector("[data-book-title]");
+  const bookTitleEn = bookCarousel.querySelector("[data-book-title-en]");
   const bookDescription = bookCarousel.querySelector("[data-book-description]");
   const bookDescriptionEn = bookCarousel.querySelector("[data-book-english]");
   const bookIndex = bookCarousel.querySelector("[data-book-index]");
   const bookYear = bookCarousel.querySelector("[data-book-year]");
+  const openButton = bookCarousel.querySelector("[data-book-open]");
+  const viewer = document.querySelector("[data-book-viewer]");
+  const viewerImage = viewer.querySelector("[data-book-viewer-image]");
+  const viewerCount = viewer.querySelector("[data-book-viewer-count]");
+  const viewerLabel = viewer.querySelector("[data-book-viewer-label]");
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
   let activeBook = 0;
+  let viewerPages = [];
+  let activePage = 0;
+  let previousFocus = null;
 
-  thumbs.innerHTML = albums
-    .map(
-      (album, index) => `
-        <button class="book-carousel__thumb cursor-target" type="button" aria-pressed="${index === 0}" aria-label="查看${album.title}" data-cursor-label="${album.title}">
-          ${
-            album.cover
-              ? `<img src="${album.cover}" alt="" loading="lazy" decoding="async" />`
-              : `<span>${album.number}</span><strong>${album.coverLabel}</strong><small>封面图片待添加</small>`
-          }
-        </button>`,
-    )
-    .join("");
+  const renderViewer = () => {
+    const page = viewerPages[activePage];
+    viewerImage.src = page.src;
+    viewerImage.alt = `${albums[activeBook].title} · ${page.label}`;
+    viewerCount.textContent = `${activePage + 1} / ${viewerPages.length}`;
+    viewerLabel.textContent = page.label;
+  };
 
-  const thumbButtons = [...thumbs.querySelectorAll(".book-carousel__thumb")];
+  const openViewer = (pageIndex = 0) => {
+    const album = albums[activeBook];
+    if (!album.pages?.length) return;
+    viewerPages = album.pages;
+    activePage = pageIndex;
+    previousFocus = document.activeElement;
+    viewer.hidden = false;
+    document.documentElement.classList.add("book-viewer-open");
+    renderViewer();
+    viewer.querySelector("[data-book-viewer-close]").focus();
+  };
+
+  const closeViewer = () => {
+    viewer.hidden = true;
+    document.documentElement.classList.remove("book-viewer-open");
+    previousFocus?.focus();
+  };
+
+  const moveViewer = (direction) => {
+    if (!viewerPages.length) return;
+    activePage = (activePage + direction + viewerPages.length) % viewerPages.length;
+    renderViewer();
+  };
+
+  const renderThumbs = (album) => {
+    const previews = album.previews?.length ? album.previews : [null, null, null];
+    thumbs.innerHTML = previews
+      .map((preview, index) =>
+        preview
+          ? `
+            <button class="book-carousel__thumb book-carousel__thumb--image cursor-target" type="button" data-page-index="${preview.pageIndex ?? index}" aria-label="查看${preview.label}" data-cursor-label="${preview.label}">
+              <img src="${preview.src}" alt="${album.title} · ${preview.label}" loading="lazy" decoding="async" />
+              <span>${preview.label}</span>
+            </button>`
+          : `
+            <div class="book-carousel__thumb" aria-label="图片待添加">
+              <span>${String(index + 1).padStart(2, "0")}</span>
+              <strong>图片待添加</strong>
+            </div>`,
+      )
+      .join("");
+    thumbs.querySelectorAll("[data-page-index]").forEach((button) => {
+      button.addEventListener("click", () => openViewer(Number(button.dataset.pageIndex)));
+    });
+  };
 
   const renderBook = (direction = 1, animate = true) => {
     const album = albums[activeBook];
-    const previousCover = cover;
     cover.classList.toggle("has-image", Boolean(album.cover));
     cover.style.setProperty("--album-accent", album.accent || "#e9e3d7");
+    cover.style.setProperty("--cover-position", album.coverPosition || "center");
     cover.innerHTML = album.cover
-      ? `<img src="${album.cover}" alt="${album.title}封面" /><span class="book-carousel__cover-label">${album.coverLabel}</span>`
+      ? `<img src="${album.cover}" alt="${album.title}封面" /><span class="book-carousel__cover-label">${album.coverLabel}</span><span class="book-carousel__open-hint">查看完整画册 ↗</span>`
       : `
         <div class="book-carousel__cover-placeholder">
           <span>EDITORIAL / ${album.number}</span>
@@ -322,17 +391,17 @@ if (bookCarousel && project.albums?.length) {
         </div>`;
 
     bookTitle.textContent = album.title;
+    bookTitleEn.textContent = album.titleEn;
     bookDescription.textContent = album.description;
     bookDescriptionEn.textContent = album.descriptionEn;
     bookIndex.textContent = `CASE / ${album.number}`;
     bookYear.textContent = album.year;
     count.textContent = `${activeBook + 1} / ${albums.length}`;
-    thumbButtons.forEach((button, index) =>
-      button.setAttribute("aria-pressed", String(index === activeBook)),
-    );
+    openButton.disabled = !album.pages?.length;
+    renderThumbs(album);
 
     if (animate && !reduceMotion) {
-      previousCover.animate(
+      cover.animate(
         [
           { opacity: 0, transform: `translate3d(${direction * 22}px, 0, 0) scale(0.985)` },
           { opacity: 1, transform: "translate3d(0, 0, 0) scale(1)" },
@@ -360,12 +429,22 @@ if (bookCarousel && project.albums?.length) {
   bookCarousel.querySelector("[data-book-next]").addEventListener("click", () => {
     selectBook(activeBook + 1, 1);
   });
-  thumbButtons.forEach((button, index) =>
-    button.addEventListener("click", () => selectBook(index, index >= activeBook ? 1 : -1)),
-  );
+  openButton.addEventListener("click", () => openViewer(0));
+  viewer.querySelector("[data-book-viewer-close]").addEventListener("click", closeViewer);
+  viewer.querySelector("[data-book-viewer-prev]").addEventListener("click", () => moveViewer(-1));
+  viewer.querySelector("[data-book-viewer-next]").addEventListener("click", () => moveViewer(1));
+  viewer.addEventListener("click", (event) => {
+    if (event.target === viewer) closeViewer();
+  });
   bookCarousel.addEventListener("keydown", (event) => {
     if (event.key === "ArrowLeft") selectBook(activeBook - 1, -1);
     if (event.key === "ArrowRight") selectBook(activeBook + 1, 1);
+  });
+  addEventListener("keydown", (event) => {
+    if (viewer.hidden) return;
+    if (event.key === "Escape") closeViewer();
+    if (event.key === "ArrowLeft") moveViewer(-1);
+    if (event.key === "ArrowRight") moveViewer(1);
   });
 
   renderBook(1, false);
