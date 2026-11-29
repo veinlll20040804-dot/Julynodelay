@@ -47,6 +47,38 @@ const projects = {
     note:
       "以纸张、留白、字体和图像节奏为核心，梳理内容结构，并将视觉规范延展到包装、画册与线下应用。",
     tags: ["装帧设计", "包装设计", "编辑系统", "印刷物料"],
+    albums: [
+      {
+        number: "01",
+        title: "画册项目一",
+        description: "待添加：第一套画册的项目背景、设计思路与内容介绍。",
+        descriptionEn: "ALBUM 01 / PROJECT DESCRIPTION TO BE ADDED",
+        year: "2026",
+        cover: "",
+        coverLabel: "第一套画册",
+        accent: "#e9e3d7",
+      },
+      {
+        number: "02",
+        title: "画册项目二",
+        description: "待添加：第二套画册的项目背景、设计思路与内容介绍。",
+        descriptionEn: "ALBUM 02 / PROJECT DESCRIPTION TO BE ADDED",
+        year: "2026",
+        cover: "",
+        coverLabel: "第二套画册",
+        accent: "#d7dad6",
+      },
+      {
+        number: "03",
+        title: "画册项目三",
+        description: "待添加：第三套画册的项目背景、设计思路与内容介绍。",
+        descriptionEn: "ALBUM 03 / PROJECT DESCRIPTION TO BE ADDED",
+        year: "2026",
+        cover: "",
+        coverLabel: "第三套画册",
+        accent: "#dfd6d0",
+      },
+    ],
   },
   biaoshi: {
     index: "03",
@@ -155,8 +187,10 @@ const galleryItems = project.gallery
     ];
 
 const gallery = document.querySelector("[data-project-gallery]");
-gallery.classList.toggle("project-gallery--grid", Boolean(project.gallery));
-gallery.classList.toggle("project-gallery--full", Boolean(project.gallery));
+if (gallery) {
+  gallery.classList.toggle("project-gallery--grid", Boolean(project.gallery));
+  gallery.classList.toggle("project-gallery--full", Boolean(project.gallery));
+}
 
 const renderGalleryItem = (item) => {
   if (item.type === "type") {
@@ -187,6 +221,7 @@ const getGalleryColumnCount = () => (innerWidth > 1100 ? 5 : innerWidth > 760 ? 
 let galleryColumnCount = getGalleryColumnCount();
 
 const renderGallery = () => {
+  if (!gallery) return;
   if (!project.gallery) {
     gallery.innerHTML = galleryItems.map(renderGalleryItem).join("");
     return;
@@ -202,14 +237,16 @@ const renderGallery = () => {
     .join("");
 };
 
-renderGallery();
-addEventListener("resize", () => {
-  const nextColumnCount = getGalleryColumnCount();
-  if (project.gallery && nextColumnCount !== galleryColumnCount) {
-    galleryColumnCount = nextColumnCount;
-    renderGallery();
-  }
-});
+if (gallery) {
+  renderGallery();
+  addEventListener("resize", () => {
+    const nextColumnCount = getGalleryColumnCount();
+    if (project.gallery && nextColumnCount !== galleryColumnCount) {
+      galleryColumnCount = nextColumnCount;
+      renderGallery();
+    }
+  });
+}
 
 const workSwitcher = document.querySelector("[data-work-switcher]");
 if (workSwitcher) {
@@ -238,6 +275,100 @@ if (workSwitcher) {
   tabs.forEach((tab, index) => tab.addEventListener("click", () => selectWork(index)));
   addEventListener("resize", moveIndicator);
   requestAnimationFrame(moveIndicator);
+}
+
+const bookCarousel = document.querySelector("[data-book-carousel]");
+if (bookCarousel && project.albums?.length) {
+  const albums = project.albums;
+  const cover = bookCarousel.querySelector("[data-book-cover]");
+  const copy = bookCarousel.querySelector(".book-carousel__copy");
+  const thumbs = bookCarousel.querySelector("[data-book-thumbs]");
+  const count = bookCarousel.querySelector("[data-book-count]");
+  const bookTitle = bookCarousel.querySelector("[data-book-title]");
+  const bookDescription = bookCarousel.querySelector("[data-book-description]");
+  const bookDescriptionEn = bookCarousel.querySelector("[data-book-english]");
+  const bookIndex = bookCarousel.querySelector("[data-book-index]");
+  const bookYear = bookCarousel.querySelector("[data-book-year]");
+  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let activeBook = 0;
+
+  thumbs.innerHTML = albums
+    .map(
+      (album, index) => `
+        <button class="book-carousel__thumb cursor-target" type="button" aria-pressed="${index === 0}" aria-label="查看${album.title}" data-cursor-label="${album.title}">
+          ${
+            album.cover
+              ? `<img src="${album.cover}" alt="" loading="lazy" decoding="async" />`
+              : `<span>${album.number}</span><strong>${album.coverLabel}</strong><small>封面图片待添加</small>`
+          }
+        </button>`,
+    )
+    .join("");
+
+  const thumbButtons = [...thumbs.querySelectorAll(".book-carousel__thumb")];
+
+  const renderBook = (direction = 1, animate = true) => {
+    const album = albums[activeBook];
+    const previousCover = cover;
+    cover.classList.toggle("has-image", Boolean(album.cover));
+    cover.style.setProperty("--album-accent", album.accent || "#e9e3d7");
+    cover.innerHTML = album.cover
+      ? `<img src="${album.cover}" alt="${album.title}封面" /><span class="book-carousel__cover-label">${album.coverLabel}</span>`
+      : `
+        <div class="book-carousel__cover-placeholder">
+          <span>EDITORIAL / ${album.number}</span>
+          <strong>${album.coverLabel}</strong>
+          <small>封面图片待添加</small>
+        </div>`;
+
+    bookTitle.textContent = album.title;
+    bookDescription.textContent = album.description;
+    bookDescriptionEn.textContent = album.descriptionEn;
+    bookIndex.textContent = `CASE / ${album.number}`;
+    bookYear.textContent = album.year;
+    count.textContent = `${activeBook + 1} / ${albums.length}`;
+    thumbButtons.forEach((button, index) =>
+      button.setAttribute("aria-pressed", String(index === activeBook)),
+    );
+
+    if (animate && !reduceMotion) {
+      previousCover.animate(
+        [
+          { opacity: 0, transform: `translate3d(${direction * 22}px, 0, 0) scale(0.985)` },
+          { opacity: 1, transform: "translate3d(0, 0, 0) scale(1)" },
+        ],
+        { duration: 480, easing: "cubic-bezier(0.22, 0.75, 0.24, 1)" },
+      );
+      copy.animate(
+        [
+          { opacity: 0, transform: `translate3d(${direction * 16}px, 0, 0)` },
+          { opacity: 1, transform: "translate3d(0, 0, 0)" },
+        ],
+        { duration: 420, easing: "cubic-bezier(0.22, 0.75, 0.24, 1)" },
+      );
+    }
+  };
+
+  const selectBook = (nextIndex, direction = 1) => {
+    activeBook = (nextIndex + albums.length) % albums.length;
+    renderBook(direction);
+  };
+
+  bookCarousel.querySelector("[data-book-prev]").addEventListener("click", () => {
+    selectBook(activeBook - 1, -1);
+  });
+  bookCarousel.querySelector("[data-book-next]").addEventListener("click", () => {
+    selectBook(activeBook + 1, 1);
+  });
+  thumbButtons.forEach((button, index) =>
+    button.addEventListener("click", () => selectBook(index, index >= activeBook ? 1 : -1)),
+  );
+  bookCarousel.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowLeft") selectBook(activeBook - 1, -1);
+    if (event.key === "ArrowRight") selectBook(activeBook + 1, 1);
+  });
+
+  renderBook(1, false);
 }
 
 const nextLink = document.querySelector("[data-next-link]");

@@ -27,7 +27,7 @@
       <section class="gallery-section">
         <header class="gallery-head" data-reveal>
           <div><p>SELECTED OUTPUT / 视觉呈现</p><h2>作品细节</h2></div>
-          <span>01—06</span>
+          <span>01—03</span>
         </header>
         <div class="work-switcher" data-work-switcher>
           <div class="work-switcher__nav" aria-label="作品分类">
@@ -40,7 +40,32 @@
           <div class="work-switcher__viewport">
             <div class="work-switcher__track" data-work-track>
               <section class="work-switcher__panel" id="album-design-panel" aria-label="画册设计作品">
-                <div class="project-gallery" data-project-gallery></div>
+                <div class="book-carousel" data-book-carousel>
+                  <div class="book-carousel__main">
+                    <div class="book-carousel__visual">
+                      <button class="book-carousel__arrow cursor-target" type="button" data-book-prev aria-label="上一套画册" data-cursor-label="上一套">
+                        <span aria-hidden="true">←</span>
+                      </button>
+                      <div class="book-carousel__cover-wrap">
+                        <div class="book-carousel__cover" data-book-cover></div>
+                        <span class="book-carousel__count" data-book-count>1 / 3</span>
+                      </div>
+                      <button class="book-carousel__arrow cursor-target" type="button" data-book-next aria-label="下一套画册" data-cursor-label="下一套">
+                        <span aria-hidden="true">→</span>
+                      </button>
+                    </div>
+                    <div class="book-carousel__copy" aria-live="polite">
+                      <div class="book-carousel__meta">
+                        <span data-book-index>CASE / 01</span>
+                        <span data-book-year>2026</span>
+                      </div>
+                      <h3 data-book-title>画册项目一</h3>
+                      <p data-book-description>这里将展示第一套画册的项目背景、设计思路与内容介绍。</p>
+                      <p class="book-carousel__english" data-book-english>ALBUM 01 / DESCRIPTION TO BE ADDED</p>
+                    </div>
+                    <div class="book-carousel__thumbs" data-book-thumbs aria-label="三套画册"></div>
+                  </div>
+                </div>
               </section>
               <section class="work-switcher__panel" id="packaging-design-panel" aria-label="包装设计作品" aria-hidden="true" inert>
                 <div class="work-switcher__empty">
