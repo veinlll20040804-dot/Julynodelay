@@ -429,7 +429,7 @@ img {
   grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr);
   grid-template-areas:
     "visual copy"
-    "thumbs copy";
+    "thumbs .";
   align-items: start;
   gap: clamp(28px, 4vw, 58px) clamp(54px, 7vw, 112px);
 }
@@ -596,8 +596,8 @@ img {
 
 .book-carousel__copy {
   grid-area: copy;
-  align-self: start;
-  padding-top: clamp(16px, 3vw, 46px);
+  align-self: stretch;
+  margin-top: 8px;
 }
 
 .book-carousel__meta {
@@ -618,7 +618,7 @@ img {
 
 .book-carousel__copy h3 {
   max-width: 720px;
-  margin: clamp(28px, 4vw, 52px) 0 28px;
+  margin: clamp(20px, 2.4vw, 32px) 0 20px;
   color: #f2f0e8;
   font-size: clamp(28px, 3vw, 44px);
   font-weight: 700;
@@ -627,7 +627,7 @@ img {
 }
 
 .book-carousel__copy .book-carousel__title-en {
-  margin: -12px 0 28px;
+  margin: -8px 0 18px;
   color: rgba(255, 255, 255, 0.4);
   font-size: 11px;
   line-height: 1.6;
@@ -643,8 +643,8 @@ img {
 }
 
 .book-carousel__copy .book-carousel__english {
-  margin-top: 32px;
-  padding-top: 24px;
+  margin-top: 20px;
+  padding-top: 16px;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
   color: rgba(255, 255, 255, 0.32);
   font-size: 11px;
@@ -703,19 +703,6 @@ img {
 
 .book-carousel__thumb--image:hover img {
   transform: scale(1.04);
-}
-
-.book-carousel__thumb--image span {
-  position: absolute;
-  right: 8px;
-  bottom: 8px;
-  left: 8px;
-  padding: 6px 8px;
-  background: rgba(0, 0, 0, 0.62);
-  color: var(--white);
-  font-size: 9px;
-  letter-spacing: 0.08em;
-  backdrop-filter: blur(6px);
 }
 
 .book-carousel__thumb span {
@@ -1141,7 +1128,7 @@ html.target-cursor-active * {
   }
 }
 
-@media (max-width: 980px) {
+@media (max-width: 1260px) {
   .book-carousel__main {
     grid-template-columns: 1fr;
     grid-template-areas:
@@ -1157,6 +1144,7 @@ html.target-cursor-active * {
   }
 
   .book-carousel__copy {
+    margin-top: 0;
     padding-top: 8px;
   }
 

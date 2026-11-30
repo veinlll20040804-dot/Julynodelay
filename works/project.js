@@ -57,8 +57,8 @@ const projects = {
         descriptionEn:
           "The BANLAN brochure is a visual journey through Oriental seclusion and modern minimalism. Abandoning complexity and clamor, we utilize extensive negative space, rigorous grid systems, and low-saturation earth tones to let the furniture return to the beauty of objects. From the natural textures to the spatial layout of \"restraint and depth,\" every page narrates the living philosophy of a \"sanctuary of relaxation.\" We hope readers can perceive BANLAN's dedication to \"exquisite craftsmanship inside and out,\" and its unwavering idealism through the interplay of light, shadow, and materials.",
         year: "2026",
-        cover: "../../assets/ceyin/banlan/00-cover.jpg",
-        coverPosition: "76% center",
+        cover: "../../assets/ceyin/banlan/00-cover-portrait.jpg",
+        coverPosition: "center",
         coverLabel: "BANLAN / 2026",
         accent: "#d9d0c0",
         pages: [
@@ -362,7 +362,6 @@ if (bookCarousel && project.albums?.length) {
           ? `
             <button class="book-carousel__thumb book-carousel__thumb--image cursor-target" type="button" data-page-index="${preview.pageIndex ?? index}" aria-label="查看${preview.label}" data-cursor-label="${preview.label}">
               <img src="${preview.src}" alt="${album.title} · ${preview.label}" loading="lazy" decoding="async" />
-              <span>${preview.label}</span>
             </button>`
           : `
             <div class="book-carousel__thumb" aria-label="图片待添加">
