@@ -72,9 +72,9 @@ const projects = {
           { src: "../../assets/ceyin/banlan/07-collaboration.jpg", label: "联名力作" },
         ],
         previews: [
-          { src: "../../assets/ceyin/banlan/02-contents.jpg", pageIndex: 2, label: "目录" },
-          { src: "../../assets/ceyin/banlan/05-space.jpg", pageIndex: 5, label: "空间" },
-          { src: "../../assets/ceyin/banlan/04-craftsmanship.jpg", pageIndex: 4, label: "工艺" },
+          { src: "../../assets/ceyin/banlan/preview-01.jpg", pageIndex: 2, label: "目录" },
+          { src: "../../assets/ceyin/banlan/preview-02.jpg", pageIndex: 5, label: "空间" },
+          { src: "../../assets/ceyin/banlan/preview-03.jpg", pageIndex: 4, label: "工艺" },
         ],
       },
       {
