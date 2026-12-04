@@ -79,14 +79,30 @@ const projects = {
       },
       {
         number: "02",
-        title: "画册项目二",
-        titleEn: "ALBUM 02 / TITLE TO BE ADDED",
-        description: "待添加：第二套画册的项目背景、设计思路与内容介绍。",
-        descriptionEn: "ALBUM 02 / PROJECT DESCRIPTION TO BE ADDED",
+        title: "胶原有源，修复有道 —— 创尔生物品牌画册",
+        titleEn: "Science-Backed Collagen · Trauer Brand Brochure",
+        description:
+          "创尔生物画册是一场关于生命科学与医学修复的品牌叙事。我们以沉稳克制的科技蓝为主调，依托严谨的网格系统、清晰的信息层级与可视化数据图表，让专业的胶原技术被直观读懂。画册从公司简介与业务生态，到二十余年发展历程、核心技术与研发能力，再到完整的产品体系，每一章节都诠释着“活性胶原 × 医学修复”的品牌主张。我们希望翻阅者在技术脉络与产品矩阵的交织中，感知创尔生物对表里如一的精工执着，以及以科学守护健康与美丽的理想主义。",
+        descriptionEn:
+          "The Trauer brochure is a brand narrative rooted in life science and medical repair. Anchored in a composed, tech-forward blue, we rely on a rigorous grid system, clear information hierarchy and visualized data charts to make specialized collagen technology easy to understand. From company profile and business ecosystem, to the two-decade milestone timeline, core technology and R&D capabilities, and through to the full product lineup, every chapter conveys the brand proposition of \"active collagen × advanced medical repair.\" We hope readers perceive Trauer's dedication to meticulous craftsmanship inside and out, and its idealism of safeguarding health and beauty through science, as they trace the threads of technology and the product matrix.",
         year: "2026",
-        cover: "",
-        coverLabel: "第二套画册",
-        accent: "#d7dad6",
+        cover: "../../assets/ceyin/trauer/01-cover.jpg",
+        coverPosition: "92% center",
+        coverLabel: "TRAUER / 2026",
+        accent: "#0d64d8",
+        pages: [
+          { src: "../../assets/ceyin/trauer/01-cover.jpg", label: "封面" },
+          { src: "../../assets/ceyin/trauer/02-contents.jpg", label: "目录" },
+          { src: "../../assets/ceyin/trauer/03-company.jpg", label: "品牌概况" },
+          { src: "../../assets/ceyin/trauer/04-milestones.jpg", label: "发展历程" },
+          { src: "../../assets/ceyin/trauer/05-technology.jpg", label: "科研技术" },
+          { src: "../../assets/ceyin/trauer/06-products.jpg", label: "产品体系" },
+        ],
+        previews: [
+          { src: "../../assets/ceyin/trauer/preview-01.jpg", pageIndex: 0, label: "画册全景" },
+          { src: "../../assets/ceyin/trauer/preview-02.jpg", pageIndex: 0, label: "封面展示" },
+          { src: "../../assets/ceyin/trauer/preview-03.jpg", pageIndex: 0, label: "装帧展示" },
+        ],
       },
       {
         number: "03",
