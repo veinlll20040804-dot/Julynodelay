@@ -113,7 +113,7 @@ const projects = {
         descriptionEn:
           "The REFEN brochure is a brand narrative centered on scientific R&D, intelligent manufacturing and co-creation in beauty. Anchored in a composed business blue, we rely on an orderly grid system, clear text-and-image hierarchy and data-driven modules to present R&D strength, production craftsmanship and the service system in a professional, straightforward way. From company overview and R&D drive, to intelligent production, quality control, strategic partnerships and full-link supporting services, every chapter conveys the philosophy of \"research empowering beauty, smart manufacturing, formula-first, and co-building brands.\" We hope readers perceive REFEN's rigorous commitment to standards and quality, as well as its sincerity and idealism in growing together with partner brands, as they trace the threads of technology and production capability.",
         year: "2026",
-        cover: "../../assets/ceyin/refen/06-brochure-showcase.jpg",
+        cover: "../../assets/ceyin/refen/00-cover-portrait.jpg",
         coverPosition: "center",
         coverLabel: "REFEN / 2026",
         accent: "#1c5791",
